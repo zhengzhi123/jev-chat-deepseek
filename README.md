@@ -22,7 +22,7 @@
 
 ## 下载
 
-- 成品（Windows 10/11 64 位）：到 [Releases](../../releases) 下载 `Jev-DeepSeek-Windows-v*.zip`，解压后直接运行。
+- 成品（Windows 10/11 64 位）：到 [Releases](https://github.com/zhengzhi123/jev-chat-deepseek/releases) 下载 `Jev-DeepSeek-v*-win.zip`，解压后直接运行。
 - 不需要安装 Python。
 
 ## 快速开始
@@ -97,16 +97,14 @@ python tools\patch_exe.py dist\jev-chat-windows\jev-chat-windows.exe
 pyinstaller --onefile --noconsole --name adapter --add-data "skills;skills" adapter.py
 ```
 
-也可以用 `tools\build_release.ps1` 一键完成并生成 zip。
-
 ## 目录结构
 
 ```
 app/ core/ main.py jev.spec requirements.txt   # 主程序源码（已含全部改动）
 adapter.py                                     # 本地适配器：把 decisions/chat 翻译成 DeepSeek 调用
+启动 Jev（DeepSeek版）.vbs                      # 一键启动（先起适配器，再开窗口）
 skills/                                        # 两个 skill（4 个 md）
 tools/patch_exe.py                             # 给 exe 打本地地址补丁
-tools/build_release.ps1                        # 一键构建
 docs/开发说明.md                                # 相对上游的逐文件改动说明
 docs/screenshots/                              # 界面截图
 ```
